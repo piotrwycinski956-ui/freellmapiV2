@@ -20,6 +20,7 @@
   {"id":"zcode","name":"ZCode","category":"code","configType":"file","protocol":"OpenAI Chat","baseUrlSupport":"/v1","command":"setup-zcode","docsUrl":"https://zcode.z.ai/en/docs/configuration"},
   {"id":"zero","name":"Zero","category":"code","configType":"file","protocol":"OpenAI Chat","baseUrlSupport":"/v1","command":"setup-zero","docsUrl":"https://github.com/Twigpine/zero"},
   {"id":"dyad","name":"Dyad","category":"code","configType":"guide","protocol":"OpenAI Chat","baseUrlSupport":"/v1","command":"setup-dyad","docsUrl":"https://www.dyad.sh/docs"},
+  {"id":"t3code","name":"T3 Code","category":"agent","configType":"file","protocol":"OpenAI Responses","baseUrlSupport":"/v1","command":"setup-t3code","docsUrl":"https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-codex.md"},
   {"id":"cursor","name":"Cursor","category":"code","configType":"guide","protocol":"OpenAI Chat","baseUrlSupport":"/v1","command":"setup-cursor","docsUrl":"https://docs.cursor.com"},
   {"id":"generic","name":"Generic OpenAI client","category":"agent","configType":"guide","protocol":"OpenAI Chat","baseUrlSupport":"/v1","command":"setup-generic","docsUrl":"https://github.com/tashfeenahmed/freellmapi"}
 ]

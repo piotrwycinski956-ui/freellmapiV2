@@ -1281,7 +1281,8 @@
       "reasonix": "عامل کدنویسی ترمینال که برای DeepSeek ساخته شده و حول کش پیشوند طراحی شده تا جلسه‌های طولانی ارزان بمانند.",
       "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry.",
       "zero": "عامل کدنویسی محلی در ترمینال با جلسه‌های ماندگار، کنترل دسترسی و پشتیبانی از هر ارائه‌دهنده سازگار با OpenAI.",
-      "dyad": "سازنده متن‌باز برنامه برای دسکتاپ؛ این دروازه را با نشانی /v1 به‌عنوان ارائه‌دهنده سفارشی اضافه کنید."
+      "dyad": "سازنده متن‌باز برنامه برای دسکتاپ؛ این دروازه را با نشانی /v1 به‌عنوان ارائه‌دهنده سفارشی اضافه کنید.",
+      "t3code": "A desktop cockpit for coding agents: point its Codex instance at the gateway with launch arguments."
     }
   },
   "update": {

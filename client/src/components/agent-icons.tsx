@@ -349,6 +349,12 @@ const brands: Record<string, Brand> = {
       />
     ),
   },
+  // T3 Code (pingdotgg/t3code): the app icon paints a white "T3" on a
+  // blueprint-blue rounded square. That mark has no published vector, so the
+  // lettermark fallback below carries the same two characters in the tile blue.
+  t3code: {
+    tint: '[--mk:#2557C7] dark:[--mk:#8AB4F8]',
+  },
   // Any other OpenAI-compatible client: our own terminal glyph, not a brand
   // mark, so it keeps the page foreground colour on both tiles.
   generic: {

@@ -1281,7 +1281,8 @@
       "reasonix": "DeepSeek සඳහා සාදන ලද ටර්මිනල් කේතන නියෝජිතයෙක්; දිගු සැසි ලාභදායීව තබා ගැනීමට prefix caching මත ගොඩනගා ඇත.",
       "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry.",
       "zero": "ස්ථිර සැසි, අවසර සහ ඕනෑම OpenAI-අනුකූල සැපයුම්කරුවෙකු සමඟ ක්‍රියා කරන දේශීය ටර්මිනල් කේතීකරණ නියෝජිතයෙකි.",
-      "dyad": "විවෘත මූලාශ්‍ර ඩෙස්ක්ටොප් යෙදුම් නිර්මාපකයකි; /v1 URL සමඟ මෙම ද්වාරය අභිරුචි සැපයුම්කරුවෙකු ලෙස එක් කරන්න."
+      "dyad": "විවෘත මූලාශ්‍ර ඩෙස්ක්ටොප් යෙදුම් නිර්මාපකයකි; /v1 URL සමඟ මෙම ද්වාරය අභිරුචි සැපයුම්කරුවෙකු ලෙස එක් කරන්න.",
+      "t3code": "A desktop cockpit for coding agents: point its Codex instance at the gateway with launch arguments."
     }
   },
   "update": {

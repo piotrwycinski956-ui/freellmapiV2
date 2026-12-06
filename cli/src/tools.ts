@@ -1258,6 +1258,63 @@ function dyad(ctx: GenerateContext): Generation {
   };
 }
 
+// T3 Code (pingdotgg/t3code) is a desktop cockpit for coding agents: it drives
+// Codex, Claude Code or any ACP agent and keeps its provider instances in
+// <t3-home>/userdata/settings.json. A Codex instance takes launch arguments,
+// which T3 appends to `codex app-server`; that is the whole integration. The
+// arguments point Codex's provider table at the gateway, hand over the unified
+// key, and give T3 a model catalog URL so its picker lists what this gateway
+// can actually serve (including `auto`) instead of Codex's built-in OpenAI
+// ids, which the router would 404. T3 rewrites this file while it runs, so the
+// notes ask for a full quit first — the same reason the merge leaves every
+// other instance (magpie, codex, …) untouched.
+function t3codeHome(homeDir: string): string {
+  // Same convention as OpenClaw/Hermes: the env var is the whole home, no
+  // implicit suffix, and no path.resolve (a test-supplied '/srv/t3' must stay
+  // exactly that rather than gaining a Windows drive prefix).
+  return process.env.T3CODE_HOME?.trim() || path.join(homeDir, '.t3');
+}
+
+function t3code(ctx: GenerateContext): Generation {
+  const endpoint = v1Url(ctx.url);
+  const launchArgs = [
+    '-c model_provider="freellmapi"',
+    '-c model_providers.freellmapi.name="FreeLLMAPI"',
+    `-c model_providers.freellmapi.base_url="${endpoint}"`,
+    '-c model_providers.freellmapi.wire_api="responses"',
+    '-c model_providers.freellmapi.requires_openai_auth=false',
+    `-c model_providers.freellmapi.experimental_bearer_token="${ctx.apiKey || '<unified-key>'}"`,
+    `-c model_providers.freellmapi.model_catalog_url="${endpoint}/codex/models"`,
+    '-c model="auto"',
+  ].join(' ');
+  const settingsPath = path.join(t3codeHome(ctx.homeDir), 'userdata', 'settings.json');
+  return {
+    files: [{
+      path: settingsPath,
+      format: 'json',
+      sensitive: true,
+      value: {
+        providerInstances: {
+          freellmapi: {
+            driver: 'codex',
+            displayName: 'FreeLLMAPI',
+            enabled: true,
+            config: { launchArgs },
+          },
+        },
+      },
+    }],
+    notes: [
+      'Quit T3 Code completely before running this: the app rewrites settings.json on exit, so a running window can undo the change.',
+      'Reopen T3 Code, open Settings → Providers and pick the FreeLLMAPI Codex instance; start a new thread for the arguments to take effect.',
+      'T3 asks the gateway for /v1/codex/models, so the model picker lists this router\'s models (auto included) instead of Codex built-in ids.',
+      `The instance\'s Launch arguments (also in Settings → Providers → Configure manually) are: ${launchArgs}`,
+      `Claude Code instances in T3 take environment overrides instead: ANTHROPIC_BASE_URL=${rootUrl(ctx.url)} and ANTHROPIC_AUTH_TOKEN=<unified-key>.`,
+      'Every other provider instance in the file is preserved; only providerInstances.freellmapi is written.',
+    ],
+  };
+}
+
 function atomcode(ctx: GenerateContext): Generation {
   const model = primaryModel(ctx.models, ctx.requestedModelId);
   const configDir = path.join(ctx.homeDir, '.atomcode');
@@ -1326,6 +1383,7 @@ const metadata = [
   ['zcode', 'ZCode', 'code', 'file', 'OpenAI Chat', '/v1', 'setup-zcode', 'https://zcode.z.ai/en/docs/configuration', zcode],
   ['zero', 'Zero', 'code', 'file', 'OpenAI Chat', '/v1', 'setup-zero', 'https://github.com/Twigpine/zero', zero],
   ['dyad', 'Dyad', 'code', 'guide', 'OpenAI Chat', '/v1', 'setup-dyad', 'https://www.dyad.sh/docs', dyad],
+  ['t3code', 'T3 Code', 'agent', 'file', 'OpenAI Responses', '/v1', 'setup-t3code', 'https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-codex.md', t3code],
   ['cursor', 'Cursor', 'code', 'guide', 'OpenAI Chat', '/v1', 'setup-cursor', 'https://docs.cursor.com', cursor],
   ['generic', 'Generic OpenAI client', 'agent', 'guide', 'OpenAI Chat', '/v1', 'setup-generic', 'https://github.com/tashfeenahmed/freellmapi', generic],
 ] as const;

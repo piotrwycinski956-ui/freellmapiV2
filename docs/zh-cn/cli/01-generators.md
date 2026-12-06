@@ -42,6 +42,7 @@ npx freellmapi setup-claude --context-window max  # 按您最大的模型设定 
 | `setup-zcode` | `~/.zcode/v2/provider_config.json` | OpenAI Chat | ZCode |
 | `setup-zero` | `~/.config/zero/config.json`（Windows 上为 `%APPDATA%\zero`） | OpenAI Chat | Zero |
 | `setup-dyad` | 仅指引 | OpenAI Chat | 打印 Dyad 自定义提供方的填写值（无文件） |
+| `setup-t3code` | `~/.t3/userdata/settings.json`（设置了 `$T3CODE_HOME` 时使用它） | OpenAI Responses | 添加 `providerInstances.freellmapi`：一个 Codex 实例，其启动参数指向网关和 `/v1/codex/models`；其他实例保持不变。请先完全退出 T3 Code |
 | `setup-cursor` | 仅指引 | OpenAI Chat | 手动 `Cursor Settings → Models → Add Model`（无文件） |
 | `setup-generic` | 仅指引 | OpenAI Chat | 任意 OpenAI 兼容客户端 |
 

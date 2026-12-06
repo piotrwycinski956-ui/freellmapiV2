@@ -1281,7 +1281,8 @@
       "reasonix": "Wakilin rubuta lamba a tasha da aka gina don DeepSeek, bisa ajiyar prefix domin dogayen zama su kasance masu arha.",
       "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry.",
       "zero": "Wakilin rubuta lamba a tasha na gida mai dogayen zama, izini, da kowane mai bayar da sabis mai dacewa da OpenAI.",
-      "dyad": "Mai gina manhajojin tebur na buɗaɗɗen tushe; ƙara wannan ƙofa a matsayin mai bayarwa na musamman da URL na /v1."
+      "dyad": "Mai gina manhajojin tebur na buɗaɗɗen tushe; ƙara wannan ƙofa a matsayin mai bayarwa na musamman da URL na /v1.",
+      "t3code": "A desktop cockpit for coding agents: point its Codex instance at the gateway with launch arguments."
     }
   },
   "update": {

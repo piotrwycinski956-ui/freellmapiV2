@@ -1281,7 +1281,8 @@
       "reasonix": "DeepSeek का लागि बनाइएको टर्मिनल कोडिङ एजेन्ट, लामा सत्रहरू सस्तो रहून् भनेर प्रिफिक्स क्यासिङको वरिपरि निर्माण गरिएको।",
       "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry.",
       "zero": "स्थायी सत्र, अनुमतिहरू र कुनै पनि OpenAI-अनुकूल प्रदायकसँग काम गर्ने स्थानीय टर्मिनल कोडिङ एजेन्ट।",
-      "dyad": "ओपन-सोर्स डेस्कटप एप निर्माता; /v1 URL सहित यो गेटवेलाई अनुकूल प्रदायकको रूपमा थप्नुहोस्।"
+      "dyad": "ओपन-सोर्स डेस्कटप एप निर्माता; /v1 URL सहित यो गेटवेलाई अनुकूल प्रदायकको रूपमा थप्नुहोस्।",
+      "t3code": "A desktop cockpit for coding agents: point its Codex instance at the gateway with launch arguments."
     }
   },
   "update": {

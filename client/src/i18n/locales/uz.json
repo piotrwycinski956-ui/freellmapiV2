@@ -1281,7 +1281,8 @@
       "reasonix": "DeepSeek uchun yaratilgan terminal kodlash agenti; uzoq sessiyalar arzon qolishi uchun prefiks keshlash asosida qurilgan.",
       "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry.",
       "zero": "Barqaror sessiyalar, ruxsatlar va har qanday OpenAI-mos provayder bilan ishlaydigan mahalliy terminal kodlash agenti.",
-      "dyad": "Ochiq manbali ish stoli ilova quruvchisi; bu shlyuzni /v1 URL bilan maxsus provayder sifatida qo'shing."
+      "dyad": "Ochiq manbali ish stoli ilova quruvchisi; bu shlyuzni /v1 URL bilan maxsus provayder sifatida qo'shing.",
+      "t3code": "A desktop cockpit for coding agents: point its Codex instance at the gateway with launch arguments."
     }
   },
   "update": {

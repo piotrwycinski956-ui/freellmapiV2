@@ -6,6 +6,7 @@
 
 - [OpenAI-compatible clients](#openai-compatible-clients)
 - [Dyad](#dyad)
+- [T3 Code](#t3-code)
 - [Claude Desktop (third-party gateway)](#claude-desktop-third-party-gateway)
 - [Coding agents](#coding-agents)
 - [QwenPaw](#qwenpaw)
@@ -74,6 +75,36 @@ If Dyad reports "The provider endpoint did not return valid JSON" when you
 import models, or a `404 Not Found` with an HTML body when you chat, the base
 URL is missing `/v1`. Newer FreeLLMAPI builds also accept the bare origin, but
 `/v1` works with every version.
+
+## T3 Code
+
+[T3 Code](https://github.com/pingdotgg/t3code) is a desktop and web cockpit
+for coding agents. It runs Codex, Claude Code or any ACP agent and has no
+provider form of its own: every provider instance carries launch arguments
+that T3 appends to `codex app-server`, and the model picker follows the
+catalog the agent reports.
+
+`npx freellmapi setup-t3code --url http://localhost:3001` writes one Codex
+instance into T3's own settings file, `~/.t3/userdata/settings.json`
+(`$T3CODE_HOME/userdata/settings.json` when that variable is set):
+
+1. Quit T3 Code completely — the app rewrites its settings file while it runs.
+2. Run the command. It adds `providerInstances.freellmapi` with the launch
+   arguments below and leaves every other instance alone.
+3. Reopen T3 Code, open **Settings → Providers** and select the **FreeLLMAPI**
+   Codex instance.
+4. Start a new thread and pick a model. T3 asks the gateway for
+   `/v1/codex/models`, so the picker lists this router's models — `auto`
+   included — rather than Codex's built-in OpenAI ids, which the router would
+   not know.
+
+The generated arguments are the same provider table the Codex CLI setup
+writes, passed as `-c` overrides. If the instance does not appear, add it by
+hand: **Settings → Providers → Configure manually**, paste the Launch
+arguments printed by the command and save. Claude Code instances in T3 take
+environment overrides instead: set `ANTHROPIC_BASE_URL` to the server root
+and `ANTHROPIC_AUTH_TOKEN` to the unified key in the instance's
+**Environment** section.
 
 ## Claude Desktop (third-party gateway)
 

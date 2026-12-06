@@ -1281,7 +1281,8 @@
       "reasonix": "DeepSeek ପାଇଁ ତିଆରି ଟର୍ମିନାଲ କୋଡିଂ ଏଜେଣ୍ଟ, ଲମ୍ବା ସେସନ ଶସ୍ତା ରହିବା ପାଇଁ ପ୍ରିଫିକ୍ସ କ୍ୟାଶିଂ ଉପରେ ଗଢ଼ାଯାଇଛି।",
       "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry.",
       "zero": "ସ୍ଥାୟୀ ସେସନ୍, ଅନୁମତି ଏବଂ ଯେକୌଣସି OpenAI-ସୁସଙ୍ଗତ ପ୍ରଦାତା ସହିତ ଏକ ସ୍ଥାନୀୟ ଟର୍ମିନାଲ୍ କୋଡିଂ ଏଜେଣ୍ଟ।",
-      "dyad": "ଓପନ୍-ସୋର୍ସ ଡେସ୍କଟପ୍ ଆପ୍ ନିର୍ମାତା; /v1 URL ସହିତ ଏହି ଗେଟୱେକୁ କଷ୍ଟମ୍ ପ୍ରଦାତା ଭାବେ ଯୋଡନ୍ତୁ।"
+      "dyad": "ଓପନ୍-ସୋର୍ସ ଡେସ୍କଟପ୍ ଆପ୍ ନିର୍ମାତା; /v1 URL ସହିତ ଏହି ଗେଟୱେକୁ କଷ୍ଟମ୍ ପ୍ରଦାତା ଭାବେ ଯୋଡନ୍ତୁ।",
+      "t3code": "A desktop cockpit for coding agents: point its Codex instance at the gateway with launch arguments."
     }
   },
   "update": {

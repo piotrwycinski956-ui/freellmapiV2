@@ -1281,7 +1281,8 @@
       "reasonix": "ភ្នាក់ងារសរសេរកូដលើ terminal ដែលបង្កើតឡើងសម្រាប់ DeepSeek ផ្អែកលើ prefix caching ដើម្បីឱ្យវគ្គវែងៗនៅតែថោក។",
       "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry.",
       "zero": "ភ្នាក់ងារសរសេរកូដលើស្ថានីយក្នុងមូលដ្ឋាន ដែលមានវគ្គប្រើប្រាស់ស្ថិតស្ថេរ ការគ្រប់គ្រងសិទ្ធិ និងគាំទ្រអ្នកផ្តល់សេវាដែលត្រូវគ្នានឹង OpenAI ណាមួយ។",
-      "dyad": "កម្មវិធីបង្កើតកម្មវិធីលើកុំព្យូទ័រ ប្រភពបើកចំហ; បន្ថែមច្រកនេះជាអ្នកផ្តល់សេវាផ្ទាល់ខ្លួន ជាមួយ URL /v1។"
+      "dyad": "កម្មវិធីបង្កើតកម្មវិធីលើកុំព្យូទ័រ ប្រភពបើកចំហ; បន្ថែមច្រកនេះជាអ្នកផ្តល់សេវាផ្ទាល់ខ្លួន ជាមួយ URL /v1។",
+      "t3code": "A desktop cockpit for coding agents: point its Codex instance at the gateway with launch arguments."
     }
   },
   "update": {

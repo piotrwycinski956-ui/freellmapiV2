@@ -1281,7 +1281,8 @@
       "reasonix": "Terminálový agent pro programování stavěný pro DeepSeek, postavený na cachování prefixů, aby dlouhé relace zůstaly levné.",
       "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry.",
       "zero": "Lokální terminálový agent pro programování s trvalými relacemi, oprávněními a podporou jakéhokoli poskytovatele kompatibilního s OpenAI.",
-      "dyad": "Open-source desktopový nástroj pro tvorbu aplikací; přidejte tuto bránu jako vlastního poskytovatele s URL /v1."
+      "dyad": "Open-source desktopový nástroj pro tvorbu aplikací; přidejte tuto bránu jako vlastního poskytovatele s URL /v1.",
+      "t3code": "A desktop cockpit for coding agents: point its Codex instance at the gateway with launch arguments."
     }
   },
   "update": {

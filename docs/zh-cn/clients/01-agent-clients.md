@@ -6,6 +6,7 @@
 
 - [OpenAI 兼容客户端](#openai-兼容客户端)
 - [Dyad](#dyad)
+- [T3 Code](#t3-code)
 - [Claude Desktop（第三方网关）](#claude-desktop第三方网关)
 - [编程智能体](#编程智能体)
 - [QwenPaw](#qwenpaw)
@@ -49,6 +50,19 @@ WorkBuddy 的自定义模型只支持 OpenAI Chat Completions，而 FreeLLMAPI �
 5. 在 Dyad 对话界面的模型选择器中选中该模型。
 
 如果导入模型时 Dyad 报告 "The provider endpoint did not return valid JSON"，或对话时出现带 HTML 正文的 `404 Not Found`，说明 base URL 缺少 `/v1`。较新的 FreeLLMAPI 版本也接受只写源地址，但 `/v1` 对所有版本都有效。
+
+## T3 Code
+
+[T3 Code](https://github.com/pingdotgg/t3code) 是一款桌面端与网页端的编程智能体驾驶舱。它负责运行 Codex、Claude Code 或任意 ACP 智能体，本身没有提供方表单：每个提供方实例都带有一组启动参数，T3 会把它们追加到 `codex app-server`，模型选择器则跟随智能体上报的目录。
+
+`npx freellmapi setup-t3code --url http://localhost:3001` 会把一个 Codex 实例写入 T3 自己的设置文件 `~/.t3/userdata/settings.json`（设置了 `$T3CODE_HOME` 时为 `$T3CODE_HOME/userdata/settings.json`）：
+
+1. 先完全退出 T3 Code——应用运行时会重写该设置文件。
+2. 运行上面的命令：它添加 `providerInstances.freellmapi` 及下面的启动参数，其他实例保持不动。
+3. 重新打开 T3 Code，进入 **Settings → Providers**，选择 **FreeLLMAPI** Codex 实例。
+4. 新建会话并选择模型。T3 会向网关请求 `/v1/codex/models`，因此选择器列出的是本路由器的模型（包括 `auto`），而不是 Codex 内置的 OpenAI 模型 id。
+
+生成的参数与 Codex CLI 安装脚本写入的提供方表相同，只是以 `-c` 覆盖的形式传入。如果实例没有出现，可在 **Settings → Providers → Configure manually** 中手动粘贴命令打印的 Launch arguments 并保存。T3 中的 Claude Code 实例改用环境变量：在实例的 **Environment** 中把 `ANTHROPIC_BASE_URL` 设为服务器根地址，把 `ANTHROPIC_AUTH_TOKEN` 设为统一密钥。
 
 ## Claude Desktop（第三方网关）
 

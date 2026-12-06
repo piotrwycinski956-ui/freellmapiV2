@@ -1281,7 +1281,8 @@
       "reasonix": "Wakala wa kuandika msimbo kwenye terminal aliyejengwa kwa ajili ya DeepSeek, kwa msingi wa prefix caching ili vipindi virefu vibaki nafuu.",
       "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry.",
       "zero": "Wakala wa uandishi wa msimbo kwenye terminal ya ndani yenye vipindi endelevu, ruhusa, na mtoa huduma yeyote anayelingana na OpenAI.",
-      "dyad": "Kiunda programu za kompyuta cha chanzo huria; ongeza lango hili kama mtoa huduma maalum kwa URL ya /v1."
+      "dyad": "Kiunda programu za kompyuta cha chanzo huria; ongeza lango hili kama mtoa huduma maalum kwa URL ya /v1.",
+      "t3code": "A desktop cockpit for coding agents: point its Codex instance at the gateway with launch arguments."
     }
   },
   "update": {

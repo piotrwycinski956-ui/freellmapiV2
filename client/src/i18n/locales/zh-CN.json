@@ -1281,7 +1281,8 @@
       "reasonix": "为 DeepSeek 原生打造的终端编程智能体，围绕前缀缓存设计，长会话也能保持低成本。",
       "zcode": "Z.ai 为其 GLM 模型打造的编程智能体，可通过提供方注册表连接任意 OpenAI 兼容端点。",
       "zero": "一款本地终端编程智能体，支持持久化会话、权限控制以及任意 OpenAI 兼容提供方。",
-      "dyad": "开源的桌面应用构建工具；用 /v1 地址把本网关添加为自定义提供商。"
+      "dyad": "开源的桌面应用构建工具；用 /v1 地址把本网关添加为自定义提供商。",
+      "t3code": "A desktop cockpit for coding agents: point its Codex instance at the gateway with launch arguments."
     }
   },
   "update": {

@@ -1281,7 +1281,8 @@
       "reasonix": "Un agent de code pour le terminal pensé pour DeepSeek, bâti autour du cache de préfixe pour que les longues sessions restent bon marché.",
       "zcode": "L'agent de code de Z.ai pour ses modèles GLM, compatible avec tout point de terminaison OpenAI via un registre de fournisseurs.",
       "zero": "Un agent de code local dans le terminal avec sessions durables, gestion des permissions et tout fournisseur compatible OpenAI.",
-      "dyad": "Un créateur d'applications de bureau open source ; ajoutez cette passerelle comme fournisseur personnalisé avec l'URL /v1."
+      "dyad": "Un créateur d'applications de bureau open source ; ajoutez cette passerelle comme fournisseur personnalisé avec l'URL /v1.",
+      "t3code": "A desktop cockpit for coding agents: point its Codex instance at the gateway with launch arguments."
     }
   },
   "update": {

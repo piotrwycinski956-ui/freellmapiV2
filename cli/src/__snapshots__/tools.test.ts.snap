@@ -973,6 +973,38 @@ exports[`tool generators > setup-roo has stable golden output 1`] = `
 }
 `;
 
+exports[`tool generators > setup-t3code has stable golden output 1`] = `
+{
+  "files": [
+    {
+      "format": "json",
+      "path": "/home/tester/.t3/userdata/settings.json",
+      "sensitive": true,
+      "value": {
+        "providerInstances": {
+          "freellmapi": {
+            "config": {
+              "launchArgs": "-c model_provider="freellmapi" -c model_providers.freellmapi.name="FreeLLMAPI" -c model_providers.freellmapi.base_url="http://localhost:3000/v1" -c model_providers.freellmapi.wire_api="responses" -c model_providers.freellmapi.requires_openai_auth=false -c model_providers.freellmapi.experimental_bearer_token="freellmapi-test-key" -c model_providers.freellmapi.model_catalog_url="http://localhost:3000/v1/codex/models" -c model="auto"",
+            },
+            "displayName": "FreeLLMAPI",
+            "driver": "codex",
+            "enabled": true,
+          },
+        },
+      },
+    },
+  ],
+  "notes": [
+    "Quit T3 Code completely before running this: the app rewrites settings.json on exit, so a running window can undo the change.",
+    "Reopen T3 Code, open Settings → Providers and pick the FreeLLMAPI Codex instance; start a new thread for the arguments to take effect.",
+    "T3 asks the gateway for /v1/codex/models, so the model picker lists this router's models (auto included) instead of Codex built-in ids.",
+    "The instance's Launch arguments (also in Settings → Providers → Configure manually) are: -c model_provider="freellmapi" -c model_providers.freellmapi.name="FreeLLMAPI" -c model_providers.freellmapi.base_url="http://localhost:3000/v1" -c model_providers.freellmapi.wire_api="responses" -c model_providers.freellmapi.requires_openai_auth=false -c model_providers.freellmapi.experimental_bearer_token="freellmapi-test-key" -c model_providers.freellmapi.model_catalog_url="http://localhost:3000/v1/codex/models" -c model="auto"",
+    "Claude Code instances in T3 take environment overrides instead: ANTHROPIC_BASE_URL=http://localhost:3000 and ANTHROPIC_AUTH_TOKEN=<unified-key>.",
+    "Every other provider instance in the file is preserved; only providerInstances.freellmapi is written.",
+  ],
+}
+`;
+
 exports[`tool generators > setup-zcode has stable golden output 1`] = `
 {
   "files": [

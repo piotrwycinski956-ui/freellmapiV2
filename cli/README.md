@@ -36,6 +36,7 @@ dashboard (or the tray popover in the desktop app).
 | `setup-zcode` | ZCode (`zcode`) |
 | `setup-zero` | Zero (`zero`) |
 | `setup-dyad` | Dyad (prints the custom provider values) |
+| `setup-t3code` | T3 Code (adds a FreeLLMAPI Codex instance) |
 | `setup-cursor` | Cursor |
 | `setup-generic` | Any OpenAI-compatible client |
 | `launch` | Run Claude Code with credentials injected into the child process |

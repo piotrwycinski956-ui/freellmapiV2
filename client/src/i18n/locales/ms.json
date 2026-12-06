@@ -1281,7 +1281,8 @@
       "reasonix": "Ejen pengekodan terminal yang dibina untuk DeepSeek, berasaskan cache awalan supaya sesi panjang kekal murah.",
       "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry.",
       "zero": "Ejen pengekodan terminal tempatan dengan sesi kekal, kebenaran, dan mana-mana penyedia yang serasi dengan OpenAI.",
-      "dyad": "Pembina aplikasi desktop sumber terbuka; tambah get laluan ini sebagai pembekal tersuai dengan URL /v1."
+      "dyad": "Pembina aplikasi desktop sumber terbuka; tambah get laluan ini sebagai pembekal tersuai dengan URL /v1.",
+      "t3code": "A desktop cockpit for coding agents: point its Codex instance at the gateway with launch arguments."
     }
   },
   "update": {

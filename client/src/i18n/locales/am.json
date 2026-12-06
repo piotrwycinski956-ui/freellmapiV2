@@ -1281,7 +1281,8 @@
       "reasonix": "ለDeepSeek የተሰራ የተርሚናል ኮዲንግ ወኪል፤ ረጅም ክፍለ ጊዜዎች ርካሽ እንዲሆኑ በprefix caching ዙሪያ የተገነባ።",
       "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry.",
       "zero": "ዘላቂ ክፍለ ጊዜዎች፣ ፈቃዶች እና ከOpenAI ጋር የሚስማማ ማንኛውም አቅራቢ ያለው የአካባቢ ተርሚናል ኮዲንግ ወኪል።",
-      "dyad": "የክፍት ምንጭ የዴስክቶፕ መተግበሪያ ገንቢ፤ ይህን መግቢያ በ/v1 URL እንደ ብጁ አቅራቢ ያክሉ።"
+      "dyad": "የክፍት ምንጭ የዴስክቶፕ መተግበሪያ ገንቢ፤ ይህን መግቢያ በ/v1 URL እንደ ብጁ አቅራቢ ያክሉ።",
+      "t3code": "A desktop cockpit for coding agents: point its Codex instance at the gateway with launch arguments."
     }
   },
   "update": {

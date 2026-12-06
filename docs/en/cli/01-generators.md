@@ -42,6 +42,7 @@ Every generator (`cli/src/tools.ts`) fetches the live catalog, resolves `--model
 | `setup-zcode` | `~/.zcode/v2/provider_config.json` | OpenAI Chat | ZCode |
 | `setup-zero` | `~/.config/zero/config.json` (`%APPDATA%\zero` on Windows) | OpenAI Chat | Zero |
 | `setup-dyad` | guide only | OpenAI Chat | Prints the Dyad custom provider values (no file) |
+| `setup-t3code` | `~/.t3/userdata/settings.json` (`$T3CODE_HOME` when set) | OpenAI Responses | Adds `providerInstances.freellmapi`, a Codex instance whose launch arguments point at the gateway and at `/v1/codex/models`; other instances are kept. Quit T3 Code first |
 | `setup-cursor` | guide only | OpenAI Chat | Manual `Cursor Settings → Models → Add Model` (no file) |
 | `setup-generic` | guide only | OpenAI Chat | Any OpenAI-compatible client |
 

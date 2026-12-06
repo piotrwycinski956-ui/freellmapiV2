@@ -80,6 +80,7 @@ Agents page in the dashboard shows the same commands with your key filled in.
 | Zero | `setup-zero` | `/v1` |
 | Zed, JetBrains AI | [Ollama emulation](01-agent-clients.md#ollama-clients) | Ollama `/api` |
 | Dyad | `setup-dyad` prints the values | `/v1` |
+| T3 Code | `setup-t3code` adds a Codex instance | `/v1` (Responses) |
 | Cursor | `setup-cursor` prints the guide | public `https://…/v1` |
 | Anything else | `setup-generic` prints a ready block | `/v1` |
 

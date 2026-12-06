@@ -1281,7 +1281,8 @@
       "reasonix": "Isang terminal coding agent na ginawa para sa DeepSeek, nakabatay sa prefix caching para manatiling mura ang mahahabang session.",
       "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry.",
       "zero": "Isang lokal na terminal coding agent na may matibay na session, mga pahintulot, at anumang provider na tugma sa OpenAI.",
-      "dyad": "Isang open-source na app builder para sa desktop; idagdag ang gateway na ito bilang custom provider gamit ang /v1 URL."
+      "dyad": "Isang open-source na app builder para sa desktop; idagdag ang gateway na ito bilang custom provider gamit ang /v1 URL.",
+      "t3code": "A desktop cockpit for coding agents: point its Codex instance at the gateway with launch arguments."
     }
   },
   "update": {

@@ -1281,7 +1281,8 @@
       "reasonix": "DeepSeek کے لیے بنایا گیا ٹرمینل کوڈنگ ایجنٹ، جو پریفکس کیشنگ کے گرد بنا ہے تاکہ لمبے سیشن بھی سستے رہیں۔",
       "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry.",
       "zero": "پائیدار سیشنز، اجازتوں اور کسی بھی OpenAI مطابقت پذیر فراہم کنندہ کے ساتھ ایک مقامی ٹرمینل کوڈنگ ایجنٹ۔",
-      "dyad": "اوپن سورس ڈیسک ٹاپ ایپ بلڈر؛ اس گیٹ وے کو /v1 URL کے ساتھ کسٹم فراہم کنندہ کے طور پر شامل کریں۔"
+      "dyad": "اوپن سورس ڈیسک ٹاپ ایپ بلڈر؛ اس گیٹ وے کو /v1 URL کے ساتھ کسٹم فراہم کنندہ کے طور پر شامل کریں۔",
+      "t3code": "A desktop cockpit for coding agents: point its Codex instance at the gateway with launch arguments."
     }
   },
   "update": {

@@ -886,6 +886,33 @@ describe('tool generators', () => {
     expect(generation.notes.join('\n')).toContain('Model ID fast-coder');
   });
 
+  it('adds a FreeLLMAPI Codex instance to T3 Code without touching the others', () => {
+    const tool = tools.find(entry => entry.id === 't3code')!;
+    expect(tool.configType).toBe('file');
+    const generation = tool.generate({ ...context, url: 'http://localhost:3000/' });
+    const [settings] = generation.files;
+    expect(asPosix(settings.path)).toBe('/home/tester/.t3/userdata/settings.json');
+    expect(settings.format).toBe('json');
+    expect(settings.sensitive).toBe(true);
+    const instance = (settings.value as any).providerInstances.freellmapi;
+    expect(instance.driver).toBe('codex');
+    expect(instance.enabled).toBe(true);
+    // T3 appends these to `codex app-server`; the catalog URL is what keeps
+    // its picker on this router's model ids instead of OpenAI's built-ins.
+    expect(instance.config.launchArgs).toContain('base_url="http://localhost:3000/v1"');
+    expect(instance.config.launchArgs).toContain('wire_api="responses"');
+    expect(instance.config.launchArgs).toContain('experimental_bearer_token="freellmapi-test-key"');
+    expect(instance.config.launchArgs).toContain('model_catalog_url="http://localhost:3000/v1/codex/models"');
+    expect(instance.config.launchArgs).toContain('-c model="auto"');
+    expect(generation.notes.join('\n')).toContain('Quit T3 Code completely');
+  });
+
+  it('follows T3CODE_HOME for the T3 Code settings file', () => {
+    vi.stubEnv('T3CODE_HOME', '/srv/t3');
+    const [settings] = tools.find(entry => entry.id === 't3code')!.generate(context).files;
+    expect(asPosix(settings.path)).toBe('/srv/t3/userdata/settings.json');
+  });
+
   it('writes AtomCode account and model tables with a root default_model', () => {
     const [config] = tools.find(tool => tool.id === 'atomcode')!.generate(context).files;
     expect(asPosix(config.path)).toBe('/home/tester/.atomcode/config.toml');
