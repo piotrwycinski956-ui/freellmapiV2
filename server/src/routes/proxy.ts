@@ -51,7 +51,8 @@ import { buildCodexCatalog } from '../services/codex-catalog.js';
 import { claudeFamilyDiscoveryEntries, resolveListedClaudeAlias } from '../services/anthropic-map.js';
 import { compressRequest, formatCompressionHeader } from '../services/compression/pipeline.js';
 import { applyDecisionRouting, routingStrategyHeader } from '../services/routing-decision.js';
-import { startStreamKeepalive, streamKeepaliveMs } from '../lib/stream-keepalive.js';
+import { startStreamKeepalive } from '../lib/stream-keepalive.js';
+import { resolveStreamKeepaliveMs } from '../lib/stream-keepalive-setting.js';
 
 export const proxyRouter = Router();
 
@@ -1667,7 +1668,7 @@ proxyRouter.post('/completions', async (req: Request, res: Response) => {
   };
   if (stream) {
     stopKeepalive = startStreamKeepalive(
-      streamKeepaliveMs(),
+      resolveStreamKeepaliveMs(),
       () => requestSettled || contentCommitted || clientGone || res.writableEnded || res.destroyed,
       () => {
         flushEarlySseHeaders();
@@ -2329,7 +2330,7 @@ proxyRouter.post('/chat/completions', async (req: Request, res: Response) => {
       let answerStarted = false;
       let fusionSettled = false;
       stopKeepalive = startStreamKeepalive(
-        streamKeepaliveMs(),
+        resolveStreamKeepaliveMs(),
         () => fusionSettled || answerStarted || clientGone || res.writableEnded || res.destroyed,
         () => { res.write(': keepalive\n\n'); },
       );
@@ -2783,7 +2784,7 @@ proxyRouter.post('/chat/completions', async (req: Request, res: Response) => {
   };
   if (stream) {
     stopKeepalive = startStreamKeepalive(
-      streamKeepaliveMs(),
+      resolveStreamKeepaliveMs(),
       () => requestSettled || contentCommitted || clientGone || res.writableEnded || res.destroyed,
       () => {
         flushEarlySseHeaders();

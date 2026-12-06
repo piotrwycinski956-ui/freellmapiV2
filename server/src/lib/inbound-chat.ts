@@ -50,7 +50,8 @@ import {
 import { sanitizeProviderErrorMessage } from './error-redaction.js';
 import { newClientAbortError, isUpstreamClassificationOutput } from './error-classify.js';
 import { logRequest } from './request-log.js';
-import { startStreamKeepalive, streamKeepaliveMs } from './stream-keepalive.js';
+import { startStreamKeepalive } from './stream-keepalive.js';
+import { resolveStreamKeepaliveMs } from './stream-keepalive-setting.js';
 import { getStickyModel, setStickyModel } from '../routes/proxy.js';
 import type { CompletionOptions } from '../providers/base.js';
 import { ToolCallAccumulator, type ToolCallAcc } from './tool-call-accumulator.js';
@@ -236,7 +237,7 @@ export async function runInboundChat(
   let bodyOpened = false;
   if (input.stream && (wire.sendKeepalive || wire.flushEarlyHeaders)) {
     stopKeepalive = startStreamKeepalive(
-      streamKeepaliveMs(),
+      resolveStreamKeepaliveMs(),
       () => requestSettled || contentCommitted || clientGone || res.writableEnded || res.destroyed,
       () => {
         if (!headersFlushedEarly && !res.headersSent) {

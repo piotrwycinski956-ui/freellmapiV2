@@ -37,7 +37,8 @@ import {
 } from './proxy.js';
 import { runFallbackLoop, newFallbackState, fallbackRoutingTokens, recordUpstreamSuccess, setFallbackHeaders, exhaustionErrorPayload, setExhaustionHeaders, type AttemptRecord } from '../lib/fallback-loop.js';
 import { routedViaValue, safeHeaderValue } from '../lib/header-value.js';
-import { startStreamKeepalive, streamKeepaliveMs } from '../lib/stream-keepalive.js';
+import { startStreamKeepalive } from '../lib/stream-keepalive.js';
+import { resolveStreamKeepaliveMs } from '../lib/stream-keepalive-setting.js';
 import { applyTokenBudget, tokenBudgetMessage } from '../lib/guardrails.js';
 import { samplingParamSchemaFields, pickSamplingParams, type ResponseFormat } from '../lib/sampling-params.js';
 import { enforceJsonContent } from '../lib/structured-output.js';
@@ -1270,7 +1271,7 @@ export async function handleResponses(req: Request, res: Response): Promise<void
   };
   if (stream) {
     stopKeepalive = startStreamKeepalive(
-      streamKeepaliveMs(),
+      resolveStreamKeepaliveMs(),
       () => requestSettled || contentCommitted || clientGone || res.writableEnded || res.destroyed,
       () => {
         flushEarlySseHeaders();

@@ -30,18 +30,24 @@ export const RECOMMENDED_STREAM_KEEPALIVE_MS = 10_000;
 const MIN_KEEPALIVE_MS = 1000;
 
 /**
- * The keep-alive interval in ms, parsed from STREAM_KEEPALIVE_MS.
- * Unset / empty / 0 / negative / non-numeric / non-finite → 0 (off, default).
+ * Unset / empty / 0 / negative / non-numeric / non-finite → 0 (off).
  * Positive values are clamped to a 1s floor: a sub-second ping interval just
  * burns bandwidth and adds frames no client asked for.
  */
-export function streamKeepaliveMs(env: NodeJS.ProcessEnv = process.env): number {
-  const raw = env.STREAM_KEEPALIVE_MS;
+export function parseKeepaliveMs(raw: string | undefined): number {
   if (raw === undefined || raw.trim() === '') return 0;
   const n = Number(raw);
   if (!Number.isFinite(n) || n <= 0) return 0;
   return Math.max(MIN_KEEPALIVE_MS, Math.floor(n));
 }
+
+/**
+ * The keep-alive interval in ms, parsed from STREAM_KEEPALIVE_MS.
+ */
+export function streamKeepaliveMs(env: NodeJS.ProcessEnv = process.env): number {
+  return parseKeepaliveMs(env.STREAM_KEEPALIVE_MS);
+}
+
 
 /**
  * Start the keep-alive interval for one stream attempt.

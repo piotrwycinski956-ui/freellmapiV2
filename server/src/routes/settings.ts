@@ -26,6 +26,8 @@ import {
 } from '../services/compression/config.js';
 import { getHeadroomThresholds, setHeadroomThresholds, getTaskWeightShare, setTaskWeightShare, getMinReliabilityFloor, setMinReliabilityFloor, isProviderMomentAttributionEnabled, setProviderMomentAttribution } from '../services/router.js';
 import { MCP_ENABLED_SETTING, isMcpServerEnabled } from './mcp.js';
+import { RECOMMENDED_STREAM_KEEPALIVE_MS } from '../lib/stream-keepalive.js';
+import { STREAM_KEEPALIVE_SETTING, resolveStreamKeepaliveMs } from '../lib/stream-keepalive-setting.js';
 import { z } from 'zod';
 import { getAppVersion } from '../lib/app-version.js';
 import {
@@ -431,6 +433,42 @@ settingsRouter.put('/headroom', (req: Request, res: Response) => {
   } catch (err: any) {
     res.status(400).json({ error: { message: `Invalid headroom thresholds: ${err.message}`, type: 'invalid_request_error' } });
   }
+});
+
+// Streaming keep-alive interval (#1642, #2217): how often a stream still
+// waiting for its first real token flushes a content-free frame so clients
+// and proxies with short idle timeouts do not hang up. Read per request, so a
+// change applies to the next stream without a restart; an explicit
+// STREAM_KEEPALIVE_MS (including 0) still wins over the stored value.
+function streamKeepalivePayload() {
+  const envRaw = (process.env.STREAM_KEEPALIVE_MS ?? '').trim();
+  return {
+    intervalMs: resolveStreamKeepaliveMs(),
+    recommendedMs: RECOMMENDED_STREAM_KEEPALIVE_MS,
+    envPinned: envRaw !== '',
+  };
+}
+
+settingsRouter.get('/stream-keepalive', (_req: Request, res: Response) => {
+  res.json(streamKeepalivePayload());
+});
+
+const streamKeepalivePutSchema = z.object({
+  intervalMs: z.number().int().min(0).max(60_000),
+});
+
+settingsRouter.put('/stream-keepalive', (req: Request, res: Response) => {
+  const parsed = streamKeepalivePutSchema.safeParse(req.body);
+  if (!parsed.success) {
+    const detail = parsed.error.issues
+      .map(e => (e.path.length ? `${e.path.join('.')}: ${e.message}` : e.message))
+      .slice(0, 5)
+      .join(', ');
+    res.status(400).json({ error: { message: `Invalid keep-alive interval: ${detail}`, type: 'invalid_request_error' } });
+    return;
+  }
+  setSetting(STREAM_KEEPALIVE_SETTING, String(parsed.data.intervalMs));
+  res.json(streamKeepalivePayload());
 });
 
 // Task-type weight share (#1127 follow-up): the fraction of one bandit axis
