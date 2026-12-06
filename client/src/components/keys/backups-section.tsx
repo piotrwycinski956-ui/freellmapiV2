@@ -69,7 +69,7 @@ export function BackupsSection() {
   const [expanded, setExpanded] = useState(false)
 
   return (
-    <section className="rounded-3xl border bg-card p-5">
+    <section className="rounded-3xl border border-border/70 bg-card shadow-card p-5">
       <button
         type="button"
         onClick={() => setExpanded(value => !value)}

@@ -388,7 +388,7 @@ export default function LogsPage() {
         </div>
       )}
 
-      <div className="relative rounded-3xl border bg-card">
+      <div className="relative rounded-3xl border border-border/70 bg-card shadow-card">
         <div
           ref={listRef}
           onScroll={handleScroll}

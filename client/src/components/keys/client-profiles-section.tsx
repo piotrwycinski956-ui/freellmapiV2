@@ -88,7 +88,7 @@ export function ClientProfilesSection() {
   }
 
   return (
-    <section className="rounded-3xl border bg-card">
+    <section className="rounded-3xl border border-border/70 bg-card shadow-card">
       <button
         type="button"
         className="flex w-full items-center gap-2 p-5 text-start"

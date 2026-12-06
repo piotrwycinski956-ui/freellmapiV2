@@ -69,7 +69,7 @@ function WebAgentsPage() {
         }
       />
 
-      <section className="mb-6 rounded-3xl border bg-card p-5">
+      <section className="mb-6 rounded-3xl border border-border/70 bg-card shadow-card p-5">
         <h2 className="text-sm font-medium">{t('agents.quickstartTitle')}</h2>
         <p className="mt-0.5 max-w-prose text-xs text-muted-foreground">{t('agents.quickstart')}</p>
         <div className="mt-3 flex items-center gap-2 rounded-xl bg-muted/50 px-3 py-2">

@@ -39,7 +39,7 @@ export function TokenUsageBar({ data }: { data: TokenUsageData }) {
   }, [rows.length, unpublishedCount])
 
   return (
-    <section className="rounded-3xl border bg-card p-5">
+    <section className="rounded-3xl border border-border/70 bg-card shadow-card p-5">
       <div className="flex items-baseline justify-between mb-3">
         <h2 className="text-sm font-medium">{t('models.monthlyTokenBudget')}</h2>
         <span className="text-xs text-muted-foreground tabular-nums">

@@ -39,7 +39,7 @@ export function UsageSummaryCard({
   const fmt = (n: number) => (unit === 'tokens' ? formatTokens(n) : String(n))
 
   return (
-    <section className="rounded-3xl border bg-card p-5">
+    <section className="rounded-3xl border border-border/70 bg-card shadow-card p-5">
       <div className="flex items-baseline justify-between gap-3 mb-3">
         <h2 className="text-sm font-medium">{t('models.usageThisMonth')}</h2>
         <span className="text-xs text-muted-foreground tabular-nums">

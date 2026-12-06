@@ -98,7 +98,7 @@ export default function PremiumPage() {
         {/* Catalog feed state */}
         <section>
           <h2 className="text-sm font-medium mb-3">{t('premium.catalogFeed')}</h2>
-          <div className="rounded-3xl border bg-card p-5">
+          <div className="rounded-3xl border border-border/70 bg-card shadow-card p-5">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <div className="flex items-center gap-2">
                 <span className={`inline-block size-2 rounded-full ${live ? 'bg-emerald-500' : 'bg-muted-foreground/40'}`} />
@@ -124,7 +124,7 @@ export default function PremiumPage() {
         <section>
           <h2 className="text-sm font-medium mb-3">{t('premium.license')}</h2>
           {hasKey ? (
-            <div className="rounded-3xl border bg-card p-5 space-y-4">
+            <div className="rounded-3xl border border-border/70 bg-card shadow-card p-5 space-y-4">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="font-mono text-sm">{maskedKey}</span>
                 {licensed ? (
@@ -175,7 +175,7 @@ export default function PremiumPage() {
               )}
             </div>
           ) : (
-            <div className="rounded-3xl border bg-card p-5 space-y-4">
+            <div className="rounded-3xl border border-border/70 bg-card shadow-card p-5 space-y-4">
               <form
                 className="flex flex-wrap items-end gap-3"
                 onSubmit={(e) => {
@@ -221,7 +221,7 @@ export default function PremiumPage() {
         {/* Upsell, only when not licensed */}
         {!licensed && (
           <section>
-            <div className="rounded-3xl border bg-card p-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="rounded-3xl border border-border/70 bg-card shadow-card p-5 flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-start gap-3">
                 <Sparkles className="size-4 mt-0.5 text-muted-foreground" />
                 <div>

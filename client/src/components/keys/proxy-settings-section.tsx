@@ -109,7 +109,7 @@ export function ProxySettingsSection() {
   }
 
   return (
-    <section className="rounded-3xl border bg-card p-5">
+    <section className="rounded-3xl border border-border/70 bg-card shadow-card p-5">
       <div className="flex items-start justify-between gap-4 mb-3">
         <div>
           <h2 className="text-sm font-medium flex items-center gap-2">

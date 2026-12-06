@@ -45,7 +45,7 @@ function DecisionModelCard({
     }),
   })
   return (
-    <section className={`rounded-3xl border bg-card p-5 ${m.enabled ? '' : 'opacity-60'}`}>
+    <section className={`rounded-3xl border border-border/70 bg-card shadow-card p-5 ${m.enabled ? '' : 'opacity-60'}`}>
       <div className="flex items-center gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -120,7 +120,7 @@ function TryDecision({ models }: { models: DecisionModel[] }) {
   const enabled = models.filter(m => m.enabled && !['@cf/cloudflare/clairic', '@cf/cloudflare/clairic-flash'].includes(m.modelId))
 
   return (
-    <section className="rounded-3xl border bg-card p-5 space-y-3">
+    <section className="rounded-3xl border border-border/70 bg-card shadow-card p-5 space-y-3">
       <h2 className="text-sm font-medium">{t('decision.tryTitle')}</h2>
       <div className="space-y-1.5">
         <Label className="text-xs" htmlFor="decision-text">{t('decision.tryText')}</Label>
@@ -254,7 +254,7 @@ export function DecisionModelsView() {
               />
             ))}
             <TryDecision models={ordered} />
-            <section className="rounded-3xl border bg-card p-5 space-y-2">
+            <section className="rounded-3xl border border-border/70 bg-card shadow-card p-5 space-y-2">
               <h2 className="text-sm font-medium">{t('decision.exampleTitle')}</h2>
               <div className="overflow-x-auto rounded-2xl bg-muted/50 p-4">
                 <CodeBlock code={decisionExampleCurl(window.location.origin)} language="bash" />

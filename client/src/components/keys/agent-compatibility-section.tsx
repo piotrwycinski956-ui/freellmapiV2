@@ -117,7 +117,7 @@ export function AgentCompatibilitySection() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-3xl border bg-card p-5">
+      <section className="rounded-3xl border border-border/70 bg-card shadow-card p-5">
         <div className="mb-4 flex items-start justify-between gap-4">
           <div>
             <h2 className="text-sm font-medium">{t('keys.geminiTitle')}</h2>
@@ -158,7 +158,7 @@ export function AgentCompatibilitySection() {
         </div>
       </section>
 
-      <section className="rounded-3xl border bg-card p-5">
+      <section className="rounded-3xl border border-border/70 bg-card shadow-card p-5">
         <h2 className="text-sm font-medium">{t('keys.compatibilityTitle')}</h2>
         <p className="mt-0.5 mb-4 max-w-prose text-xs text-muted-foreground">{t('keys.compatibilityDesc')}</p>
         <div className="space-y-4">
@@ -203,7 +203,7 @@ export function AgentCompatibilitySection() {
         </div>
       </section>
 
-      <section className="rounded-3xl border bg-card p-5">
+      <section className="rounded-3xl border border-border/70 bg-card shadow-card p-5">
         <h2 className="text-sm font-medium">{t('keys.urlTokensTitle')}</h2>
         <p className="mt-0.5 max-w-prose text-xs text-muted-foreground">{t('keys.urlTokensDesc')}</p>
         <div className="my-4 flex gap-2">

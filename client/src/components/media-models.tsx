@@ -80,7 +80,7 @@ function MediaGroupCard({
   const anyEnabled = g.members.some(m => m.enabled)
   const quota = g.members.map(m => m.quotaLabel).find(Boolean)
   return (
-    <section className={`rounded-3xl border bg-card p-5 ${anyEnabled ? '' : 'opacity-60'}`}>
+    <section className={`rounded-3xl border border-border/70 bg-card shadow-card p-5 ${anyEnabled ? '' : 'opacity-60'}`}>
       <div className="mb-3 flex items-center gap-2 flex-wrap">
         <Link to={`${detailBase}/${g.slug}`} className="text-sm font-medium hover:underline">{g.label}</Link>
         {g.members.length > 1 ? (

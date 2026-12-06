@@ -35,7 +35,7 @@ function CrashScreen({ error, onRetry }: { error: Error; onRetry: () => void }) 
   const { t } = useI18n()
   return (
     <div className="flex justify-center py-16">
-      <div className="w-full max-w-md rounded-3xl border bg-card p-8 text-center">
+      <div className="w-full max-w-md rounded-3xl border border-border/70 bg-card shadow-card p-8 text-center">
         <CircleAlert className="mx-auto size-8 text-destructive" />
         <h1 className="mt-4 text-lg font-semibold">{t('errors.boundaryTitle')}</h1>
         <p className="mt-1 text-sm text-muted-foreground">{t('errors.boundaryDescription')}</p>

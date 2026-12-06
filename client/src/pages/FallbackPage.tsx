@@ -429,7 +429,7 @@ export default function FallbackPage() {
         {tokenUsage && tokenUsage.totalBudget > 0 && <TokenUsageBar data={tokenUsage} />}
 
         {/* Strategy selector */}
-        <section className="rounded-3xl border bg-card p-5">
+        <section className="rounded-3xl border border-border/70 bg-card shadow-card p-5">
           <div className="flex items-baseline justify-between mb-3">
             <h2 className="text-sm font-medium">{t('strategies.title')}</h2>
             {routing?.weights && (

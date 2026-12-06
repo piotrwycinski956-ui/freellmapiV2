@@ -89,8 +89,8 @@ export function QuotaOutlookSection() {
           <p className="mb-4 mt-1 text-xs text-muted-foreground">{warnings > 0 ? t('keys.outlookAttention', { count: warnings }) : forecasts ? t('keys.outlookNoWarnings') : t('keys.outlookNoForecasts')}</p>
           <p className="mb-3 text-xs text-muted-foreground">{t('keys.outlookCoverage', { count:forecasts,total:data.pools.length })}{' '}
             {t('keys.outlookTraffic', { count:data.pools.reduce((sum,pool)=>sum+pool.recentRequestCount,0),minutes:data.observationWindowMinutes })}</p>
-          {available.length > 0 && <div className="divide-y overflow-hidden rounded-3xl border bg-card">{available.map(renderPool)}</div>}
-          {unavailable.length > 0 && <details className="mt-3 overflow-hidden rounded-3xl border bg-card">
+          {available.length > 0 && <div className="divide-y overflow-hidden rounded-3xl border border-border/70 bg-card shadow-card">{available.map(renderPool)}</div>}
+          {unavailable.length > 0 && <details className="mt-3 overflow-hidden rounded-3xl border border-border/70 bg-card shadow-card">
             <summary className="cursor-pointer px-4 py-3 text-sm sm:px-5">{t('keys.outlookUnavailablePools', { count:unavailable.length })}</summary>
             <div className="divide-y border-t">{unavailable.map(renderPool)}</div>
           </details>}

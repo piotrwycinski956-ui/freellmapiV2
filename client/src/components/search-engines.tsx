@@ -41,7 +41,7 @@ function SearchEngineCard({
   const freeFrom = freeFromDate(e.premiumSince)
   const features = e.features ?? {}
   return (
-    <section className={`rounded-3xl border bg-card p-5 ${e.enabled ? '' : 'opacity-60'}`}>
+    <section className={`rounded-3xl border border-border/70 bg-card shadow-card p-5 ${e.enabled ? '' : 'opacity-60'}`}>
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <span className="font-mono text-sm font-medium">{e.engineId}</span>
         {e.creditsPerQuery != null && (

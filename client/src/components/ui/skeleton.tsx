@@ -36,7 +36,7 @@ function TableSkeleton({ rows = 6 }: { rows?: number }) {
 // Card-shaped placeholder for the section/card lists (Embeddings, Media, Premium).
 function CardSkeleton({ className }: { className?: string }) {
   return (
-    <div className={cn('rounded-3xl border bg-card p-5', className)}>
+    <div className={cn('rounded-3xl border border-border/70 bg-card shadow-card p-5', className)}>
       <Skeleton className="h-4 w-48" />
       <Skeleton className="mt-3 h-3 w-full max-w-sm" />
       <Skeleton className="mt-2 h-3 w-full max-w-xs" />
