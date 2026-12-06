@@ -12,18 +12,20 @@ import { CardSkeleton } from '@/components/ui/skeleton'
 import { usePremium } from '@/hooks/use-premium'
 import { useI18n } from '@/i18n'
 
-function fmtWhen(ms: number | null): string | null {
+// Dates follow the interface language, not the browser's default locale —
+// a Polish panel was showing 12/6/2026, 8:42:00 AM next to Polish copy.
+function fmtWhen(ms: number | null, locale: string): string | null {
   if (!ms) return null
-  return new Date(ms).toLocaleString()
+  return new Date(ms).toLocaleString(locale)
 }
 
-function fmtDate(iso: string | null): string {
+function fmtDate(iso: string | null, locale: string): string {
   if (!iso) return ''
-  return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
+  return new Date(iso).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })
 }
 
 export default function PremiumPage() {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const queryClient = useQueryClient()
   const [keyInput, setKeyInput] = useState('')
   const [activateAttempted, setActivateAttempted] = useState(false)
@@ -107,7 +109,7 @@ export default function PremiumPage() {
                   {catalog.appliedVersion ?? t('premium.bundled')}
                 </Badge>
               </div>
-              <span className="text-xs text-muted-foreground">{t('premium.lastChecked', { when: fmtWhen(catalog.lastSyncMs) ?? t('common.never') })}</span>
+              <span className="text-xs text-muted-foreground">{t('premium.lastChecked', { when: fmtWhen(catalog.lastSyncMs, locale) ?? t('common.never') })}</span>
             </div>
             <p className="text-xs text-muted-foreground mt-3">
               {live
@@ -145,9 +147,9 @@ export default function PremiumPage() {
               <p className="text-xs text-muted-foreground">
                 {licensed && license?.plan === 'lifetime' && t('premium.lifetimeNote')}
                 {licensed && license?.plan === 'annual' && !license.cancelAtPeriodEnd && license.expiresAt &&
-                  t('premium.renewsOn', { date: fmtDate(license.expiresAt) })}
+                  t('premium.renewsOn', { date: fmtDate(license.expiresAt, locale) })}
                 {licensed && license?.plan === 'annual' && license.cancelAtPeriodEnd && license.expiresAt &&
-                  t('premium.willNotRenew', { date: fmtDate(license.expiresAt) })}
+                  t('premium.willNotRenew', { date: fmtDate(license.expiresAt, locale) })}
                 {!licensed &&
                   t('premium.keyInactive')}
               </p>
@@ -221,9 +223,12 @@ export default function PremiumPage() {
         {/* Upsell, only when not licensed */}
         {!licensed && (
           <section>
-            <div className="rounded-3xl border border-border/70 bg-card shadow-card p-5 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-start gap-3">
-                <Sparkles className="size-4 mt-0.5 text-muted-foreground" />
+            <div className="relative overflow-hidden rounded-3xl border border-primary/25 bg-linear-to-br from-primary/[0.09] via-card to-card p-5 shadow-card flex flex-wrap items-center justify-between gap-4">
+              <div aria-hidden className="pointer-events-none absolute -top-24 -right-16 size-56 rounded-full bg-[var(--aurora-a)] opacity-40 blur-3xl" />
+              <div className="relative flex items-start gap-3">
+                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary/12 text-primary ring-1 ring-primary/20">
+                  <Sparkles className="size-4" />
+                </span>
                 <div>
                   <p className="text-sm font-medium">{t('premium.upsellTitle')}</p>
                   <p className="text-xs text-muted-foreground mt-0.5">
@@ -235,7 +240,7 @@ export default function PremiumPage() {
                 href={`${siteUrl}/#pricing`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="shrink-0"
+                className="relative shrink-0"
               >
                 <Button size="sm">
                   {t('premium.goPremium')}

@@ -92,7 +92,7 @@ export function BackupsSection() {
 }
 
 function BackupsPanel() {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const queryClient = useQueryClient()
   const [page, setPage] = useState(1)
   const [selected, setSelected] = useState<Set<string>>(new Set())
@@ -223,7 +223,7 @@ function BackupsPanel() {
                   <div className="min-w-0 flex-1">
                     <div className="truncate font-mono text-xs">{item.filename}</div>
                     <div className="mt-0.5 text-[11px] text-muted-foreground">
-                      {new Date(item.createdAt).toLocaleString()} · {formatBytes(item.filesize)} ·{' '}
+                      {new Date(item.createdAt).toLocaleString(locale)} · {formatBytes(item.filesize)} ·{' '}
                       {item.isFull ? t('backups.full') : t('backups.tablesCount', { count: item.tables.length })}
                     </div>
                   </div>

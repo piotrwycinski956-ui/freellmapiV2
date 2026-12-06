@@ -4,18 +4,18 @@ import { formatSqliteUtcToLocalTime } from '@/lib/utils'
 import { useI18n } from '@/i18n'
 import { QuotaOutlookSection } from './quota-outlook-section'
 
-function formatQuotaNumber(value: number | null): string {
-  return value == null ? '—' : new Intl.NumberFormat().format(value)
+function formatQuotaNumber(value: number | null, locale: string): string {
+  return value == null ? '—' : new Intl.NumberFormat(locale).format(value)
 }
 
-function formatResetAt(value: string | null): string {
+function formatResetAt(value: string | null, locale: string): string {
   if (!value) return '—'
   const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? '—' : date.toLocaleString()
+  return Number.isNaN(date.getTime()) ? '—' : date.toLocaleString(locale)
 }
 
 export function QuotaSignalsSection({ states }: { states: ProviderQuotaState[] }) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   return (
     <div className="space-y-5">
       <QuotaOutlookSection />
@@ -42,9 +42,9 @@ export function QuotaSignalsSection({ states }: { states: ProviderQuotaState[] }
                   </span>
                 </div>
                 <div className="mt-2 grid gap-2 text-xs text-muted-foreground sm:grid-cols-2 lg:grid-cols-4">
-                  <div><span className="text-foreground">{t('keys.quotaLimit')}</span> {formatQuotaNumber(state.limit)}</div>
-                  <div><span className="text-foreground">{t('keys.quotaRemaining')}</span> {formatQuotaNumber(state.remaining)}</div>
-                  <div><span className="text-foreground">{t('keys.quotaReset')}</span> {formatResetAt(state.resetAt)}</div>
+                  <div><span className="text-foreground">{t('keys.quotaLimit')}</span> {formatQuotaNumber(state.limit, locale)}</div>
+                  <div><span className="text-foreground">{t('keys.quotaRemaining')}</span> {formatQuotaNumber(state.remaining, locale)}</div>
+                  <div><span className="text-foreground">{t('keys.quotaReset')}</span> {formatResetAt(state.resetAt, locale)}</div>
                   <div><span className="text-foreground">{t('keys.quotaObserved')}</span> {formatSqliteUtcToLocalTime(state.observedAt, { hour: '2-digit', minute: '2-digit' })}</div>
                 </div>
                 {state.notes && (
