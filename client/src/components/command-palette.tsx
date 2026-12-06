@@ -228,7 +228,7 @@ export function CommandPalette() {
         role="dialog"
         aria-modal="true"
         aria-label={t('palette.title')}
-        className="w-full max-w-lg overflow-hidden rounded-2xl border bg-popover shadow-2xl animate-in fade-in zoom-in-95 duration-150"
+        className="w-full max-w-lg overflow-hidden rounded-2xl border border-border/70 bg-popover shadow-pop ring-1 ring-foreground/10 animate-in fade-in zoom-in-95 duration-150"
         onKeyDown={onListKeyDown}
       >
         <div className="flex items-center gap-2.5 border-b px-3.5">

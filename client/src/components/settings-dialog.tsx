@@ -20,6 +20,7 @@ import {
   DialogPopup,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Switch } from '@/components/ui/switch'
 import { Tooltip } from '@/components/tooltip'
@@ -103,7 +104,7 @@ function OptionBar<T extends string>({
   className?: string
 }) {
   return (
-    <div role="radiogroup" aria-label={ariaLabel} className={`grid gap-1 rounded-xl border p-1 ${className ?? ''}`}>
+    <div role="radiogroup" aria-label={ariaLabel} className={`grid gap-1 rounded-xl border border-border/70 bg-muted/50 p-1 shadow-xs ${className ?? ''}`}>
       {options.map(option => {
         const Icon = option.icon
         const selected = value === option.value
@@ -116,8 +117,8 @@ function OptionBar<T extends string>({
             onClick={() => onValueChange(option.value)}
             className={`inline-flex min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs transition-colors ${
               selected
-                ? 'bg-foreground font-medium text-background'
-                : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                ? 'bg-card font-medium text-foreground shadow-card ring-1 ring-border/70'
+                : 'text-muted-foreground hover:bg-foreground/[0.045] hover:text-foreground'
             }`}
           >
             {Icon && <Icon className="size-3.5 shrink-0" />}
@@ -616,27 +617,25 @@ function GeneralSection({ open }: { open: boolean }) {
               icon: themeIcons[option.value],
             }))}
             ariaLabel={t('settings.theme')}
-            className="w-full grid-cols-3 sm:w-64"
+            className="w-full grid-cols-3 sm:w-84"
           />
         )}
       />
-      <Row
-        label={t('settings.injectSystemDate')}
-        hint={t('settings.injectSystemDateHelp')}
-        control={(
-          <OptionBar
-            value={systemDateMode}
-            onValueChange={updateSystemDateMode}
-            options={[
-              { value: 'off', label: t('settings.injectSystemDateOff') },
-              { value: 'web_search', label: t('settings.injectSystemDateWebSearch') },
-              { value: 'always', label: t('settings.injectSystemDateAlways') },
-            ]}
-            ariaLabel={t('settings.injectSystemDate')}
-            className="w-full grid-cols-3 sm:w-72"
-          />
-        )}
-      />
+      <Row label={t('settings.injectSystemDate')} hint={t('settings.injectSystemDateHelp')}>
+        {/* Full width under the label: the three modes carry long words in the
+            translated locales, and an inline control truncated them mid-word. */}
+        <OptionBar
+          value={systemDateMode}
+          onValueChange={updateSystemDateMode}
+          options={[
+            { value: 'off', label: t('settings.injectSystemDateOff') },
+            { value: 'web_search', label: t('settings.injectSystemDateWebSearch') },
+            { value: 'always', label: t('settings.injectSystemDateAlways') },
+          ]}
+          ariaLabel={t('settings.injectSystemDate')}
+          className="w-full grid-cols-3"
+        />
+      </Row>
       <Row
         label={t('settings.readyOnlyModels')}
         hint={t('settings.readyOnlyModelsHelp')}
@@ -746,14 +745,9 @@ export function SettingsDialog({
         {compressionSection && config && (
           <div className="flex flex-wrap items-center justify-end gap-3 border-t px-5 py-3 sm:px-6">
             {error && <p className="me-auto text-xs text-destructive">{error}</p>}
-            <button
-              type="button"
-              onClick={save}
-              disabled={busy !== null}
-              className="rounded-lg bg-foreground px-4 py-2 text-xs font-medium text-background transition-opacity outline-none hover:opacity-90 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50"
-            >
+            <Button size="sm" onClick={save} disabled={busy !== null}>
               {busy === 'save' ? t('common.saving') : t('common.saveChanges')}
-            </button>
+            </Button>
           </div>
         )}
       </DialogPopup>

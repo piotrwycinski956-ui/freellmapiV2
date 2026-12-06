@@ -66,7 +66,7 @@ function Toast({ toast }: { toast: ToastItem }) {
       ref={nodeRef}
       role={toast.kind === 'error' ? 'alert' : 'status'}
       aria-live={toast.kind === 'error' ? 'assertive' : 'polite'}
-      className="pointer-events-auto flex items-start gap-2.5 rounded-2xl border bg-card px-3.5 py-2.5 shadow-lg animate-in slide-in-from-bottom-2 fade-in duration-200"
+      className="pointer-events-auto flex items-start gap-2.5 rounded-2xl border border-border/70 bg-card px-3.5 py-2.5 shadow-elevated animate-in slide-in-from-bottom-2 fade-in duration-200"
     >
       <Icon className={`mt-0.5 size-4 shrink-0 ${ICON_CLASS[toast.kind]}`} />
       <p className="min-w-0 flex-1 break-words text-sm leading-snug">{toast.message}</p>

@@ -51,7 +51,7 @@ export function NewBuildPrompt() {
   return (
     <div
       role="status"
-      className="fixed top-16 left-1/2 z-[60] flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-full border bg-card py-1.5 ps-4 pe-1.5 text-sm shadow-lg ring-1 ring-foreground/10"
+      className="fixed top-16 left-1/2 z-[60] flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-full border border-border/70 bg-card py-1.5 ps-4 pe-1.5 text-sm shadow-elevated ring-1 ring-foreground/10"
     >
       <span className="truncate">{t('update.newBuild')}</span>
       <button

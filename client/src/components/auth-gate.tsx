@@ -547,7 +547,7 @@ export function ChangeCredentialsModal({ mode, onClose }: ChangeCredentialsModal
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4"
       onClick={e => { if (e.target === e.currentTarget) onClose() }}
     >
-      <div className="w-full max-w-sm rounded-3xl border border-border/70 bg-card shadow-card p-6 shadow-xl">
+      <div className="w-full max-w-sm rounded-3xl border border-border/70 bg-card p-6 shadow-elevated">
         <h2 className="text-base font-medium mb-1">
           {isPassword ? t('auth.changePassword') : t('auth.changeEmail')}
         </h2>
