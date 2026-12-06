@@ -19,6 +19,11 @@
     "analyticsMenu": "അനലിറ്റിക്സ് പേജുകൾ"
   },
   "auth": {
+    "brandHeadline": "One endpoint for every model you have.",
+    "brandSubline": "Route across free and paid providers by live reliability, speed, and intelligence — without changing your client.",
+    "brandPointKeys": "Keys stay on this machine",
+    "brandPointFailover": "Automatic failover when a provider stalls",
+    "brandPointUsage": "Every request, costed and traceable",
     "createYourAccount": "നിങ്ങളുടെ അക്കൗണ്ട് സൃഷ്ടിക്കുക",
     "signIn": "സൈൻ ഇൻ ചെയ്യുക",
     "email": "ഇമെയിൽ",

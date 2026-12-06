@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useMemo, useCallback, type ReactNode } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { ChevronRight, CircleAlert, FileText, Globe, X } from 'lucide-react'
+import { ChevronRight, CircleAlert, FileText, Globe, Sparkles, X } from 'lucide-react'
 import { apiFetch } from '@/lib/api'
 import { buildModelOptions } from '@/lib/model-groups'
 import type { Chain } from '@/components/chain-manager'
@@ -1134,9 +1134,12 @@ export default function PlaygroundPage() {
           <div className="mx-auto h-full w-full max-w-3xl space-y-4">
           {messages.length === 0 ? (
             <div className="flex items-center justify-center h-full text-center">
-              <div className="space-y-2 max-w-sm">
-                <p className="text-base font-medium">{t('playground.emptyTitle')}</p>
-                <p className="text-sm text-muted-foreground">
+              <div className="max-w-sm">
+                <span className="mx-auto mb-4 grid size-11 place-items-center rounded-2xl border border-border/70 bg-card text-primary shadow-card">
+                  <Sparkles className="size-5" />
+                </span>
+                <p className="text-[17px] font-semibold tracking-[-0.02em]">{t('playground.emptyTitle')}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                   {t('playground.emptyDescription', { model: activeModelLabel })}
                 </p>
               </div>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { Loader2, ShieldCheck } from 'lucide-react'
+import { Activity, KeyRound, Loader2, ShieldCheck, Zap } from 'lucide-react'
 import { API_BASE, apiFetch, setToken, UNAUTHORIZED_EVENT, type ApiError } from '@/lib/api'
 import { Button } from '@/components/ui/button'
 import { FieldError } from '@/components/ui/field-error'
@@ -98,6 +98,55 @@ function Centered({ children }: { children: ReactNode }) {
   )
 }
 
+// The first screen an install ever shows, so it does more than hold a form: the
+// left panel states what the product is, the right one asks for the account.
+// Below md the panel collapses and the form takes the full width.
+function BrandPanel() {
+  const { t } = useI18n()
+  const points = [
+    { icon: KeyRound, label: t('auth.brandPointKeys') },
+    { icon: Zap, label: t('auth.brandPointFailover') },
+    { icon: Activity, label: t('auth.brandPointUsage') },
+  ]
+  return (
+    <section className="hidden md:block">
+      <div className="mb-9 flex items-center gap-2.5">
+        <span className="grid size-9 place-items-center rounded-xl bg-[linear-gradient(145deg,var(--brand-from),var(--brand-to))] text-sm font-semibold text-white shadow-[inset_0_1px_0_oklch(1_0_0/0.28),0_4px_12px_-4px_oklch(0.48_0.16_274/0.6)]">
+          F
+        </span>
+        <span className="text-[17px] font-semibold tracking-[-0.02em]">FreeLLMAPI</span>
+      </div>
+      <h2 className="max-w-md text-[34px] leading-[1.08] font-semibold tracking-[-0.03em] text-balance">
+        {t('auth.brandHeadline')}
+      </h2>
+      <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-muted-foreground">
+        {t('auth.brandSubline')}
+      </p>
+      <ul className="mt-8 space-y-3">
+        {points.map(({ icon: Icon, label }) => (
+          <li key={label} className="flex items-center gap-3 text-sm">
+            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-card text-primary shadow-card ring-1 ring-border/70">
+              <Icon className="size-3.5" />
+            </span>
+            <span className="text-muted-foreground">{label}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+function AuthShell({ children }: { children: ReactNode }) {
+  return (
+    <main className="relative min-h-dvh overflow-hidden bg-background">
+      <div className="relative mx-auto grid min-h-dvh w-full max-w-5xl items-center gap-10 px-5 py-12 md:grid-cols-[1.15fr_minmax(0,23rem)] md:gap-16">
+        <BrandPanel />
+        <div className="w-full max-w-sm md:justify-self-end">{children}</div>
+      </div>
+    </main>
+  )
+}
+
 function AuthForm({
   mode,
   onAuthed,
@@ -189,14 +238,16 @@ function AuthForm({
   }
 
   return (
-    <Centered>
-      <div className="mb-6 flex items-center gap-2">
-        <span className="inline-block size-2 rounded-full bg-foreground" />
-        <span className="font-semibold tracking-tight text-sm">FreeLLMAPI</span>
+    <AuthShell>
+      <div className="mb-6 flex items-center gap-2 md:hidden">
+        <span className="grid size-7 place-items-center rounded-[9px] bg-[linear-gradient(145deg,var(--brand-from),var(--brand-to))] text-[13px] font-semibold text-white shadow-[inset_0_1px_0_oklch(1_0_0/0.28),0_2px_6px_-2px_oklch(0.48_0.16_274/0.55)]">
+          F
+        </span>
+        <span className="text-[15px] font-semibold tracking-[-0.015em]">FreeLLMAPI</span>
       </div>
-      <div className="rounded-3xl border bg-card p-6">
-        <h1 className="text-lg font-semibold tracking-tight">{isSetup ? t('auth.createYourAccount') : t('auth.signIn')}</h1>
-        <p className="text-sm text-muted-foreground mt-1.5 mb-6">
+      <div className="rounded-3xl border border-border/70 bg-card p-6 shadow-elevated">
+        <h1 className="text-[19px] font-semibold tracking-[-0.02em]">{isSetup ? t('auth.createYourAccount') : t('auth.signIn')}</h1>
+        <p className="mt-1.5 mb-6 text-sm leading-relaxed text-muted-foreground">
           {isSetup
             ? t('auth.setupDescription')
             : t('auth.loginDescription')}
@@ -299,7 +350,7 @@ function AuthForm({
           </>
         )}
       </div>
-    </Centered>
+    </AuthShell>
   )
 }
 

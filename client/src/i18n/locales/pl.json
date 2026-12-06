@@ -19,6 +19,11 @@
     "analyticsMenu": "Strony analityki"
   },
   "auth": {
+    "brandHeadline": "Jeden endpoint do wszystkich Twoich modeli.",
+    "brandSubline": "Rutuj między darmowymi i płatnymi dostawcami według bieżącej niezawodności, szybkości i inteligencji — bez zmian w kliencie.",
+    "brandPointKeys": "Klucze zostają na tej maszynie",
+    "brandPointFailover": "Automatyczne przełączanie, gdy dostawca zawodzi",
+    "brandPointUsage": "Każde zapytanie z kosztem i pełnym śladem",
     "createYourAccount": "Utwórz swoje konto",
     "signIn": "Zaloguj się",
     "email": "E-mail",

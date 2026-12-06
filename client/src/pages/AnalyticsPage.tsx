@@ -36,6 +36,7 @@ import { Badge } from '@/components/ui/badge'
 import { Dialog, DialogClose, DialogPopup, DialogTitle } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { PageHeader } from '@/components/page-header'
+import { ChartEmpty } from '@/components/chart-empty'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tooltip as HoverTooltip } from '@/components/tooltip'
 import { SortableHeader } from '@/components/sortable-header'
@@ -824,7 +825,7 @@ export default function AnalyticsPage() {
           <div className="lg:col-span-2">
             <Panel icon={ChartLine} title={t('analytics.requestsOverTime')}>
               {timeline.length === 0 ? (
-                <p className="text-sm text-muted-foreground text-center py-8">{t('common.noData')}</p>
+                <ChartEmpty label={t('common.noData')} />
               ) : (
                 <ResponsiveContainer width="100%" height={240}>
                   <LineChart data={timeline} margin={{ top: 6, right: 6, left: -12, bottom: 0 }}>
@@ -845,7 +846,7 @@ export default function AnalyticsPage() {
           <div className="lg:col-span-2">
             <Panel icon={Coins} title={t('analytics.tokensOverTime')}>
               {timeline.length === 0 ? (
-                <p className="text-sm text-muted-foreground text-center py-8">{t('common.noData')}</p>
+                <ChartEmpty label={t('common.noData')} />
               ) : (
                 <ResponsiveContainer width="100%" height={240}>
                   <LineChart data={timeline} margin={{ top: 6, right: 6, left: -12, bottom: 0 }}>
@@ -907,7 +908,7 @@ export default function AnalyticsPage() {
 
           <Panel icon={Server} title={t('analytics.requestsByProvider')}>
             {byPlatform.length === 0 ? (
-              <p className="text-sm text-muted-foreground text-center py-8">{t('common.noData')}</p>
+              <ChartEmpty label={t('common.noData')} />
             ) : (
               <ResponsiveContainer width="100%" height={240}>
                 <BarChart data={byPlatform} margin={{ top: 6, right: 6, left: -12, bottom: 0 }}>
@@ -923,7 +924,7 @@ export default function AnalyticsPage() {
 
           <Panel icon={Bot} title={t('analytics.requestsByAgent')}>
             {byClient.length === 0 ? (
-              <p className="text-sm text-muted-foreground text-center py-8">{t('common.noData')}</p>
+              <ChartEmpty label={t('common.noData')} />
             ) : (
               <ResponsiveContainer width="100%" height={240}>
                 <BarChart data={byClient} margin={{ top: 6, right: 6, left: -12, bottom: 0 }}>
@@ -940,7 +941,7 @@ export default function AnalyticsPage() {
           {/* Latency by provider: grouped avg + p95, same unit (ms), one axis. */}
           <Panel icon={Gauge} title={t('analytics.avgLatencyByProvider')}>
             {byPlatform.length === 0 ? (
-              <p className="text-sm text-muted-foreground text-center py-8">{t('common.noData')}</p>
+              <ChartEmpty label={t('common.noData')} />
             ) : (
               <ResponsiveContainer width="100%" height={240}>
                 <BarChart data={byPlatform} margin={{ top: 6, right: 6, left: -12, bottom: 0 }}>
@@ -959,7 +960,7 @@ export default function AnalyticsPage() {
           {/* Time to first token by provider (single series → no legend). */}
           <Panel icon={Zap} title={t('analytics.ttftByProvider')}>
             {byPlatform.length === 0 ? (
-              <p className="text-sm text-muted-foreground text-center py-8">{t('common.noData')}</p>
+              <ChartEmpty label={t('common.noData')} />
             ) : !ttftHasData ? (
               <p className="text-sm text-muted-foreground text-center py-8">{t('analytics.ttftEmpty')}</p>
             ) : (
@@ -1088,7 +1089,7 @@ export default function AnalyticsPage() {
                 <p className="pb-2 text-xs text-muted-foreground">{recentCallsSortHint}</p>
               )}
               {!recentCalls?.rows?.length ? (
-                <p className="text-sm text-muted-foreground text-center py-8">{t('common.noData')}</p>
+                <ChartEmpty label={t('common.noData')} />
               ) : (
                 <div className="max-h-[420px] overflow-y-auto -mx-4">
                   <Table>
@@ -1153,7 +1154,7 @@ export default function AnalyticsPage() {
           <div className="lg:col-span-2">
             <Panel icon={Network} title={t('analytics.providerBreakdown')}>
               {byPlatform.length === 0 ? (
-                <p className="text-sm text-muted-foreground text-center py-8">{t('common.noData')}</p>
+                <ChartEmpty label={t('common.noData')} />
               ) : (
                 <div className="max-h-[360px] overflow-y-auto -mx-4">
                   <Table>
@@ -1203,7 +1204,7 @@ export default function AnalyticsPage() {
           <div className="lg:col-span-2">
             <Panel icon={Layers} title={t('analytics.perModelBreakdown')}>
               {byModel.length === 0 ? (
-                <p className="text-sm text-muted-foreground text-center py-8">{t('common.noData')}</p>
+                <ChartEmpty label={t('common.noData')} />
               ) : (
                 <div className="max-h-[360px] overflow-y-auto -mx-4">
                   <Table>

@@ -50,75 +50,90 @@
     --radius-2xl: calc(var(--radius) * 2);
     --radius-3xl: calc(var(--radius) * 3);
     --radius-4xl: calc(var(--radius) * 4);
+    /* Elevation. Three steps only, so surfaces stay comparable: a card on the
+       page, a card that answers a click, and a popover that floats above both. */
+    --shadow-card: 0 1px 2px 0 oklch(0.25 0.02 264 / 0.05), 0 1px 3px -1px oklch(0.25 0.02 264 / 0.06);
+    --shadow-elevated: 0 10px 24px -14px oklch(0.25 0.02 264 / 0.28), 0 2px 6px -2px oklch(0.25 0.02 264 / 0.08);
+    --shadow-pop: 0 24px 56px -28px oklch(0.25 0.02 264 / 0.4), 0 6px 16px -6px oklch(0.25 0.02 264 / 0.12);
+    /* The brand pair behind the wordmark and the auth panel. */
+    --brand-from: oklch(0.54 0.19 271);
+    --brand-to: oklch(0.4 0.16 300);
+    /* Ambient washes painted into the page background (see body below). */
+    --aurora-a: oklch(0.55 0.17 274 / 0.10);
+    --aurora-b: oklch(0.62 0.13 200 / 0.07);
 }
 
 :root {
-    --background: oklch(0.995 0 0);
-    --foreground: oklch(0.18 0 0);
+    /* A hair of cool tint separates the page from the pure-white cards that
+       sit on it; at 0 chroma everything read as one flat sheet. */
+    --background: oklch(0.984 0.004 264);
+    --foreground: oklch(0.19 0.012 264);
     --card: oklch(1 0 0);
-    --card-foreground: oklch(0.18 0 0);
+    --card-foreground: oklch(0.19 0.012 264);
     --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.18 0 0);
-    --primary: oklch(0.22 0 0);
-    --primary-foreground: oklch(0.98 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.22 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.52 0 0);
-    --accent: oklch(0.96 0 0);
-    --accent-foreground: oklch(0.22 0 0);
+    --popover-foreground: oklch(0.19 0.012 264);
+    --primary: oklch(0.48 0.16 274);
+    --primary-foreground: oklch(0.99 0 0);
+    --secondary: oklch(0.965 0.006 264);
+    --secondary-foreground: oklch(0.24 0.014 264);
+    --muted: oklch(0.965 0.006 264);
+    --muted-foreground: oklch(0.52 0.014 264);
+    --accent: oklch(0.955 0.02 274);
+    --accent-foreground: oklch(0.36 0.14 274);
     --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.92 0 0);
-    --input: oklch(0.92 0 0);
-    --ring: oklch(0.55 0 0);
-    --chart-1: oklch(0.28 0 0);
-    --chart-2: oklch(0.45 0 0);
-    --chart-3: oklch(0.6 0 0);
-    --chart-4: oklch(0.75 0 0);
-    --chart-5: oklch(0.87 0 0);
+    --border: oklch(0.905 0.008 264);
+    --input: oklch(0.9 0.01 264);
+    --ring: oklch(0.55 0.16 274);
+    --chart-1: oklch(0.55 0.17 274);
+    --chart-2: oklch(0.62 0.13 200);
+    --chart-3: oklch(0.6 0.13 155);
+    --chart-4: oklch(0.74 0.14 78);
+    --chart-5: oklch(0.62 0.17 18);
     --radius: 0.5rem;
-    --sidebar: oklch(0.98 0 0);
-    --sidebar-foreground: oklch(0.18 0 0);
-    --sidebar-primary: oklch(0.22 0 0);
-    --sidebar-primary-foreground: oklch(0.98 0 0);
-    --sidebar-accent: oklch(0.96 0 0);
-    --sidebar-accent-foreground: oklch(0.22 0 0);
-    --sidebar-border: oklch(0.92 0 0);
-    --sidebar-ring: oklch(0.55 0 0);
+    --sidebar: oklch(0.975 0.005 264);
+    --sidebar-foreground: oklch(0.19 0.012 264);
+    --sidebar-primary: oklch(0.48 0.16 274);
+    --sidebar-primary-foreground: oklch(0.99 0 0);
+    --sidebar-accent: oklch(0.955 0.016 274);
+    --sidebar-accent-foreground: oklch(0.36 0.14 274);
+    --sidebar-border: oklch(0.905 0.008 264);
+    --sidebar-ring: oklch(0.55 0.16 274);
 }
 
 .dark {
-    --background: oklch(0.135 0 0);
-    --foreground: oklch(0.98 0 0);
-    --card: oklch(0.175 0 0);
-    --card-foreground: oklch(0.98 0 0);
-    --popover: oklch(0.175 0 0);
-    --popover-foreground: oklch(0.98 0 0);
-    --primary: oklch(0.93 0 0);
-    --primary-foreground: oklch(0.18 0 0);
-    --secondary: oklch(0.24 0 0);
-    --secondary-foreground: oklch(0.98 0 0);
-    --muted: oklch(0.22 0 0);
-    --muted-foreground: oklch(0.68 0 0);
-    --accent: oklch(0.24 0 0);
-    --accent-foreground: oklch(0.98 0 0);
+    --background: oklch(0.155 0.012 264);
+    --foreground: oklch(0.97 0.004 264);
+    --card: oklch(0.2 0.014 264);
+    --card-foreground: oklch(0.97 0.004 264);
+    --popover: oklch(0.215 0.014 264);
+    --popover-foreground: oklch(0.97 0.004 264);
+    --primary: oklch(0.66 0.16 274);
+    --primary-foreground: oklch(0.14 0.02 274);
+    --secondary: oklch(0.25 0.014 264);
+    --secondary-foreground: oklch(0.97 0.004 264);
+    --muted: oklch(0.245 0.012 264);
+    --muted-foreground: oklch(0.7 0.012 264);
+    --accent: oklch(0.29 0.035 274);
+    --accent-foreground: oklch(0.92 0.03 274);
     --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 14%);
-    --ring: oklch(0.6 0 0);
-    --chart-1: oklch(0.92 0 0);
-    --chart-2: oklch(0.78 0 0);
-    --chart-3: oklch(0.6 0 0);
-    --chart-4: oklch(0.45 0 0);
-    --chart-5: oklch(0.32 0 0);
-    --sidebar: oklch(0.175 0 0);
-    --sidebar-foreground: oklch(0.98 0 0);
-    --sidebar-primary: oklch(0.93 0 0);
-    --sidebar-primary-foreground: oklch(0.18 0 0);
-    --sidebar-accent: oklch(0.24 0 0);
-    --sidebar-accent-foreground: oklch(0.98 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.6 0 0);
+    --border: oklch(1 0 0 / 9%);
+    --input: oklch(1 0 0 / 12%);
+    --ring: oklch(0.62 0.14 274);
+    --chart-1: oklch(0.7 0.15 274);
+    --chart-2: oklch(0.74 0.12 200);
+    --chart-3: oklch(0.72 0.12 155);
+    --chart-4: oklch(0.8 0.13 78);
+    --chart-5: oklch(0.72 0.15 18);
+    --sidebar: oklch(0.185 0.013 264);
+    --sidebar-foreground: oklch(0.97 0.004 264);
+    --sidebar-primary: oklch(0.66 0.16 274);
+    --sidebar-primary-foreground: oklch(0.14 0.02 274);
+    --sidebar-accent: oklch(0.29 0.035 274);
+    --sidebar-accent-foreground: oklch(0.92 0.03 274);
+    --sidebar-border: oklch(1 0 0 / 9%);
+    --sidebar-ring: oklch(0.62 0.14 274);
+    --aurora-a: oklch(0.6 0.16 274 / 0.16);
+    --aurora-b: oklch(0.6 0.13 200 / 0.10);
 }
 
 @layer base {
@@ -135,6 +150,21 @@
     body {
         @apply bg-background text-foreground;
         font-feature-settings: 'ss01', 'cv11', 'tnum';
+        /* Ambient light rather than decoration: two very low-alpha brand washes
+           keep the page from reading as one flat fill and give the white cards
+           something to sit on. Fixed, so long pages do not drag them along. */
+        background-image:
+            radial-gradient(58rem 32rem at 12% -12%, var(--aurora-a), transparent 68%),
+            radial-gradient(46rem 26rem at 102% -6%, var(--aurora-b), transparent 66%);
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+    }
+    ::selection {
+        background-color: color-mix(in oklab, var(--primary) 26%, transparent);
+    }
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: color-mix(in oklab, var(--foreground) 20%, transparent) transparent;
     }
     /* Desktop shell: on macOS where the window has native sidebar vibrancy,
        let the vibrancy show through a translucent backdrop so the
@@ -143,6 +173,9 @@
        background so contrast and legibility are preserved. */
     html.desktop.desktop-mac body {
         background-color: transparent;
+        /* The window already supplies vibrancy here; a gradient on top of it
+           would read as a dirty pane rather than glass. */
+        background-image: none;
     }
     html.desktop.desktop-mac .desktop-backdrop {
         background-color: color-mix(in oklab, var(--background) 55%, transparent);
@@ -191,3 +224,27 @@
 .dark .code-highlight .hljs-template-tag, .dark .code-highlight .hljs-symbol, .dark .code-highlight .hljs-bullet { color: oklch(0.78 0.12 150); }
 .dark .code-highlight .hljs-number, .dark .code-highlight .hljs-link { color: oklch(0.78 0.12 30); }
 .dark .code-highlight .hljs-deletion { color: oklch(0.7 0.16 25); }
+
+/* Loading placeholder sweep. A gradient moving across the box reads as
+   "working"; an opacity pulse reads as a slow repaint. */
+@layer components {
+    .skeleton-shimmer {
+        background-image: linear-gradient(
+            100deg,
+            var(--muted) 20%,
+            color-mix(in oklab, var(--muted) 45%, var(--card)) 42%,
+            var(--muted) 62%
+        );
+        background-size: 220% 100%;
+        animation: skeleton-shimmer 1.8s ease-in-out infinite;
+    }
+}
+
+@keyframes skeleton-shimmer {
+    0% { background-position: 160% 0; }
+    100% { background-position: -60% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton-shimmer { animation: none; }
+}

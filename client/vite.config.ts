@@ -20,6 +20,11 @@ export default defineConfig(({ mode }) => {
       },
     },
     server: {
+      // Tools that write atomically (some editors, and Windows harnesses) drop
+      // `.<file>.<pid>.<uuid>.tmpdir/` folders next to the target, sometimes
+      // inside src/. Watching those files crashes Vite on Windows with EBUSY,
+      // so the watcher skips them; real sources are never named that way.
+      watch: { ignored: ['**/.*.tmpdir/**', '**/*.tmp'] },
       proxy: {
         // Force IPv4 — on Windows + Node 17+, `localhost` resolves to ::1 first,
         // which can collide with wslrelay / Docker Desktop listeners on the same port.

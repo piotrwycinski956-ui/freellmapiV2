@@ -19,6 +19,11 @@
     "analyticsMenu": "Kurasa za uchanganuzi"
   },
   "auth": {
+    "brandHeadline": "One endpoint for every model you have.",
+    "brandSubline": "Route across free and paid providers by live reliability, speed, and intelligence — without changing your client.",
+    "brandPointKeys": "Keys stay on this machine",
+    "brandPointFailover": "Automatic failover when a provider stalls",
+    "brandPointUsage": "Every request, costed and traceable",
     "createYourAccount": "Fungua akaunti yako",
     "signIn": "Ingia",
     "email": "Barua pepe",

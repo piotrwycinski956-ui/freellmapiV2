@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useState, type ReactNode } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, NavLink, Link, useLocation, useNavigate } from 'react-router-dom'
 import { MutationCache, QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'
-import { ChevronDown, KeyRound, LogOut, Menu, MoreHorizontal, RefreshCw, Search, Settings, Sparkles } from 'lucide-react'
+import { ChevronDown, KeyRound, LogOut, Menu, RefreshCw, Search, Settings, Sparkles } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button-variants'
 import {
   DropdownMenu,
@@ -128,11 +128,14 @@ function NavItem({ to, children }: { to: string; children: React.ReactNode }) {
   return (
     <NavLink
       to={to}
+      // A pill on hover and a quiet wash when selected. The old full-height
+      // underline made every item compete with the page title; this keeps the
+      // current location visible without a hard rule across the bar.
       className={({ isActive }) =>
-        `relative text-sm px-1 py-4 transition-colors ${
+        `relative rounded-lg px-2.5 py-1.5 text-sm whitespace-nowrap transition-colors ${
           isActive
-            ? 'text-foreground after:absolute after:inset-x-0 after:-bottom-px after:h-px after:bg-foreground'
-            : 'text-muted-foreground hover:text-foreground'
+            ? 'bg-foreground/[0.055] font-medium text-foreground'
+            : 'text-muted-foreground hover:bg-foreground/[0.04] hover:text-foreground'
         }`
       }
     >
@@ -143,9 +146,11 @@ function NavItem({ to, children }: { to: string; children: React.ReactNode }) {
 
 function Brand() {
   return (
-    <Link to="/" className="flex items-center gap-2 transition-opacity hover:opacity-70">
-      <span className="inline-block size-2 rounded-full bg-foreground" />
-      <span className="font-semibold tracking-tight text-sm">FreeLLMAPI</span>
+    <Link to="/" className="flex items-center gap-2 transition-opacity hover:opacity-85">
+      <span className="grid size-7 shrink-0 place-items-center rounded-[9px] bg-[linear-gradient(145deg,var(--brand-from),var(--brand-to))] text-[13px] font-semibold text-white shadow-[inset_0_1px_0_oklch(1_0_0/0.28),0_2px_6px_-2px_oklch(0.48_0.16_274/0.55)]">
+        F
+      </span>
+      <span className="text-[15px] font-semibold tracking-[-0.015em]">FreeLLMAPI</span>
     </Link>
   )
 }
@@ -275,18 +280,18 @@ function Navbar() {
         // In macOS desktop shell the window carries vibrancy blur, so a lighter wash (45%)
         // lets it read as glass. Everywhere else (Windows/Linux/browser), use solid wash (80%)
         // so text and contrast stay sharp and readable.
-        className={`sticky top-0 z-40 border-b backdrop-blur ${isMacDesktop ? 'bg-background/45' : 'bg-background/80'}`}
+        className={`sticky top-0 z-40 border-b border-border/60 backdrop-blur-xl ${isMacDesktop ? 'bg-background/45' : 'bg-background/75'}`}
         style={isDesktopApp ? ({ WebkitAppRegion: 'drag' } as React.CSSProperties) : undefined}
       >
         <div
           // Physical pl: reserves macOS traffic lights only on macOS. On Windows and Linux,
           // standard window controls sit on the top-right, so no left padding is needed.
-          className={`mx-auto flex max-w-6xl items-center px-4 sm:px-6 ${isMacDesktop ? 'pl-20 sm:pl-20' : ''}`}
+          className={`mx-auto flex h-14 max-w-6xl items-center px-4 sm:px-6 ${isMacDesktop ? 'pl-20 sm:pl-20' : ''}`}
           style={isMacDesktop ? { minHeight: 52 } : undefined}
         >
           <Brand />
           <nav
-            className="ms-10 hidden items-center gap-6 md:flex"
+            className="ms-8 hidden items-center gap-1 md:flex"
             style={isDesktopApp ? ({ WebkitAppRegion: 'no-drag' } as React.CSSProperties) : undefined}
           >
             {navItems.map((item) => {
@@ -327,17 +332,21 @@ function Navbar() {
               type="button"
               onClick={openCommandPalette}
               aria-label={t('palette.title')}
-              className={buttonVariants({ variant: 'ghost', size: 'sm' })}
+              className="me-1 flex h-8 items-center gap-2 rounded-lg border border-border/70 bg-card/70 px-2.5 text-xs text-muted-foreground shadow-xs transition-colors hover:border-border hover:bg-card hover:text-foreground"
             >
               <Search className="size-3.5" />
-              <kbd className="text-[10px] text-muted-foreground">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
+              <kbd className="rounded border border-border/60 bg-muted px-1 py-px font-mono text-[10px] leading-4">
+                {isMac ? '⌘K' : 'Ctrl K'}
+              </kbd>
             </button>
             <DropdownMenu>
               <DropdownMenuTrigger
                 className={buttonVariants({ variant: 'ghost', size: 'icon' })}
                 aria-label={t('nav.openMenu')}
               >
-                <MoreHorizontal />
+                <span className="grid size-6 place-items-center rounded-full bg-foreground/[0.08] text-[11px] font-semibold text-foreground ring-1 ring-foreground/10">
+                  {(authStatus?.email ?? '?').slice(0, 1).toUpperCase()}
+                </span>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
                 <AccountMenuItems
@@ -463,7 +472,7 @@ function PageContainer({ children }: { children: ReactNode }) {
   const location = useLocation()
   const fullBleed = FULL_BLEED_ROUTES.has(location.pathname)
   return (
-    <main className={fullBleed ? 'flex min-h-0 flex-1 flex-col' : 'mx-auto w-full max-w-6xl px-6 py-8'}>
+    <main className={fullBleed ? 'flex min-h-0 flex-1 flex-col' : 'mx-auto w-full max-w-6xl px-6 py-8 lg:py-10'}>
       {children}
     </main>
   )
