@@ -88,6 +88,20 @@ interface GeneratedFile {
   path: string;
   [key: string]: unknown;
 }
+// Notes are prose, so only the ones that quote a host-joined path may be
+// rewritten: a note that illustrates a Windows location such as
+// `%APPDATA%\zero\config.json` is host-neutral as written, and flipping its
+// separators would change what it says.
+function noteAsPosix(note: string): string {
+  // The fixture home is `/home/tester` on POSIX and `C:\Users\tester` on the
+  // pinned Windows profile, and win32 joins turn the former into `\home\tester`,
+  // so either spelling means the note is quoting a host-built path.
+  const quotesHostPath = note.includes(WIN_APPDATA)
+    || note.includes('\\Users\\tester')
+    || note.includes('\\home\\tester');
+  return quotesHostPath ? asPosix(note) : note;
+}
+
 function normalizeGenerationPaths<T extends { files: GeneratedFile[]; notes?: string[] }>(generation: T): T {
   return {
     ...generation,
@@ -95,7 +109,7 @@ function normalizeGenerationPaths<T extends { files: GeneratedFile[]; notes?: st
     // Generators also interpolate host-joined paths into their note text — Roo's
     // `autoImportSettingsPath` instructions quote the import file by full path —
     // so the notes are golden input as well (#1392).
-    ...(generation.notes ? { notes: generation.notes.map(asPosix) } : {}),
+    ...(generation.notes ? { notes: generation.notes.map(noteAsPosix) } : {}),
   };
 }
 
